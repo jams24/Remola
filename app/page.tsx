@@ -16,28 +16,39 @@ type Product = {
   desc: string;
   href: string;
   grad: string;
-  preview: ReactNode;
+  img?: string;
+  preview?: ReactNode;
 };
 
 const products: Product[] = [
   {
+    name: "Deployzy",
+    cat: "Platform · PaaS",
+    desc: "Our self-hostable Railway alternative — deploy from GitHub, tunnel localhost, and run managed databases on your own VPS.",
+    href: "https://deployzy.com",
+    grad: "linear-gradient(135deg,#065f46,#0b3d2e)",
+    img: "/work/deployzy.png",
+  },
+  {
     name: "InventPay",
     cat: "Fintech",
-    desc: "Invoicing and billing infrastructure — crypto-native payments, storefronts, and payout rails for modern businesses.",
+    desc: "Crypto payment infrastructure — accept payments online, run digital storefronts, and settle in the world's most popular cryptocurrencies.",
     href: "https://inventpay.io",
     grad: "linear-gradient(135deg,#0f766e,#065f46)",
-    preview: (
-      <div className="mock-body">
-        <div className="k">Invoice · #INV-2049</div>
-        <div className="h">$1,240.00</div>
-        <div className="row"><span className="chip">Paid</span><span className="chip">USDT</span><span className="chip">Auto-settle</span></div>
-      </div>
-    ),
+    img: "/work/inventpay.png",
+  },
+  {
+    name: "ClaWTunnel",
+    cat: "AI · Agents",
+    desc: "Deploy an AI assistant in two minutes that browses the web, automates tasks, and reaches you on Telegram, WhatsApp, or phone calls.",
+    href: "https://clawtunnel.com",
+    grad: "linear-gradient(135deg,#1e293b,#334155)",
+    img: "/work/clawtunnel.png",
   },
   {
     name: "TunnelTweak",
     cat: "Consumer · VPN",
-    desc: "An Android VPN for fast, private, secure connectivity — with a reseller panel businesses can white-label.",
+    desc: "An Android VPN for fast, private, secure connectivity — with a reseller panel businesses can white-label as their own.",
     href: "#",
     grad: "linear-gradient(135deg,#4338ca,#6d28d9)",
     preview: (
@@ -49,23 +60,9 @@ const products: Product[] = [
     ),
   },
   {
-    name: "ClaWTunnel",
-    cat: "Developer tooling",
-    desc: "Secure tunneling infrastructure — expose localhost, inspect traffic, and test webhooks without deploying.",
-    href: "#",
-    grad: "linear-gradient(135deg,#1e293b,#334155)",
-    preview: (
-      <div className="mock-body" style={{ fontFamily: "var(--font-sans)" }}>
-        <div className="k">$ claw http 3000</div>
-        <div className="h" style={{ fontSize: 18 }}>→ https://a1b2.claw.dev</div>
-        <div className="row"><span className="chip">200 OK</span><span className="chip">12 ms</span></div>
-      </div>
-    ),
-  },
-  {
     name: "GenHunt",
     cat: "AI · Hiring",
-    desc: "AI-powered recruiting and talent matching — surface the right candidates and cut screening time to minutes.",
+    desc: "AI-powered recruiting and talent matching — surface the right candidates and cut screening time from days to minutes.",
     href: "#",
     grad: "linear-gradient(135deg,#be123c,#c2410c)",
     preview: (
@@ -77,24 +74,10 @@ const products: Product[] = [
     ),
   },
   {
-    name: "Deployzy",
-    cat: "Platform · PaaS",
-    desc: "A self-hostable Railway alternative — deploy from GitHub, tunnel localhost, and run managed databases on your own VPS.",
-    href: "https://deployzy.com",
-    grad: "linear-gradient(135deg,#065f46,#0b3d2e)",
-    preview: (
-      <div className="mock-body" style={{ fontFamily: "var(--font-sans)" }}>
-        <div className="k">Deploy · main</div>
-        <div className="h" style={{ fontSize: 18 }}>✓ Build successful</div>
-        <div className="row"><span className="chip">running</span><span className="chip">app.deployzy.app</span></div>
-      </div>
-    ),
-  },
-  {
     name: "FrenchPath AI",
     cat: "AI · Education",
     desc: "A language-learning platform that adapts to you — conversational French practice powered by AI tutoring.",
-    href: "#",
+    href: "https://frenchpathai.com",
     grad: "linear-gradient(135deg,#0369a1,#2563eb)",
     preview: (
       <div className="mock-body">
@@ -187,10 +170,18 @@ export default function Home() {
             return (
               <a className="work-card" key={p.name} href={p.href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
                 <div className="work-preview" style={{ background: p.grad, color: "#fff" }}>
-                  <div className="mock">
-                    <div className="mock-bar"><i /><i /><i /></div>
-                    {p.preview}
-                  </div>
+                  {p.img ? (
+                    <div className="mock">
+                      <div className="mock-bar"><i /><i /><i /><span className="mock-url">{p.href.replace(/^https?:\/\//, "")}</span></div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="work-shot" src={p.img} alt={`${p.name} website preview`} loading="lazy" />
+                    </div>
+                  ) : (
+                    <div className="mock">
+                      <div className="mock-bar"><i /><i /><i /></div>
+                      {p.preview}
+                    </div>
+                  )}
                 </div>
                 <div className="work-body">
                   <div className="work-cat">{p.cat}</div>
