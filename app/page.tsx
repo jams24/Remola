@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import Nav from "@/components/Nav";
 import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
+import TeamSlider from "@/components/TeamSlider";
 import {
-  Arrow, Spark, Avatar, Logo,
+  Arrow, Spark, Logo,
   IconCompass, IconLayers, IconPulse, IconChip,
   LogoVercel, LogoStripe, LogoPostgres, LogoAnthropic, LogoDocker, LogoTypescript,
 } from "@/components/icons";
@@ -113,23 +114,6 @@ const steps = [
     icon: <IconPulse />,
     h: "Ship it, then own it",
     p: "Launch is the midpoint. We instrument, monitor and harden what we build — the same discipline we apply to our own products carrying real money.",
-  },
-];
-
-const team = [
-  {
-    i: "JA",
-    a: "#e2481f", b: "#7c2d12",
-    name: "Jamal Akinola Olawale",
-    role: "Founder · Lead Engineer",
-    bio: "Self-taught engineer building at the intersection of fintech, applied AI and developer infrastructure since 2020. Architected every system Rimola runs in production.",
-  },
-  {
-    i: "AO",
-    a: "#0369a1", b: "#1e1b4b",
-    name: "Amara Okeke",
-    role: "Product Manager",
-    bio: "Six years shaping African fintech products, previously at Paystack and Flutterwave. Translates messy market reality into scope a small team can actually ship.",
   },
 ];
 
@@ -323,22 +307,14 @@ export default function Home() {
           <span className="pill"><span className="dot" /> The team</span>
           <h2 className="h2">Small team. Serious craft.</h2>
           <p className="lede">
-            The people you meet in the first call are the people who build it. That is the whole model.
+            The people you meet in the first call are the people who build it.
+            That is the whole model.
           </p>
         </Reveal>
 
-        <div className="team" style={{ marginTop: "clamp(36px, 5vw, 60px)" }}>
-          {team.map((m, i) => (
-            <Reveal key={m.name} delay={i * 100} as="div" className="member">
-              <Avatar initials={m.i} hueA={m.a} hueB={m.b} />
-              <div>
-                <div className="member__name">{m.name}</div>
-                <div className="member__role">{m.role}</div>
-                <p className="member__bio">{m.bio}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={120} as="div" style={{ marginTop: "clamp(36px, 5vw, 60px)" }}>
+          <TeamSlider />
+        </Reveal>
       </section>
 
       {/* ───── FAQ ───── */}
