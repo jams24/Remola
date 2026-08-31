@@ -1,261 +1,423 @@
 import type { ReactNode } from "react";
+import Nav from "@/components/Nav";
+import Faq from "@/components/Faq";
+import Reveal from "@/components/Reveal";
+import {
+  Arrow, Spark, Avatar, Logo,
+  IconCompass, IconLayers, IconPulse, IconChip,
+  LogoVercel, LogoStripe, LogoPostgres, LogoAnthropic, LogoDocker, LogoTypescript,
+} from "@/components/icons";
+import { MockTunnelTweak, MockGenHunt, MockFrenchPath, HeroMesh } from "@/components/mocks";
 
 const YEAR = new Date().getFullYear();
 
-function Arrow() {
-  return (
-    <svg className="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 17L17 7M9 7h8v8" />
-    </svg>
-  );
-}
+/* ─────────────────────────  content  ───────────────────────── */
 
 type Product = {
   name: string;
   cat: string;
   desc: string;
   href: string;
-  grad: string;
+  tags: string[];
   img?: string;
-  preview?: ReactNode;
+  mock?: ReactNode;
+  wide?: boolean;
 };
 
 const products: Product[] = [
   {
     name: "Deployzy",
     cat: "Platform · PaaS",
-    desc: "Our self-hostable Railway alternative — deploy from GitHub, tunnel localhost, and run managed databases on your own VPS.",
+    desc:
+      "A self-hostable Railway alternative. Deploy straight from GitHub, tunnel localhost to a public URL, and run managed Postgres, Redis and MySQL on infrastructure you actually own.",
     href: "https://deployzy.com",
-    grad: "linear-gradient(135deg,#065f46,#0b3d2e)",
+    tags: ["Docker", "Next.js", "Postgres", "Self-hosted"],
     img: "/work/deployzy.png",
+    wide: true,
   },
   {
     name: "InventPay",
-    cat: "Fintech",
-    desc: "Crypto payment infrastructure — accept payments online, run digital storefronts, and settle in the world's most popular cryptocurrencies.",
+    cat: "Fintech · Payments",
+    desc:
+      "Crypto payment infrastructure — accept payments online, run digital storefronts, and settle in BTC, ETH, LTC and USDT with SDKs in three languages.",
     href: "https://inventpay.io",
-    grad: "linear-gradient(135deg,#0f766e,#065f46)",
+    tags: ["Express", "Prisma", "SDKs", "Webhooks"],
     img: "/work/inventpay.png",
   },
   {
     name: "ClaWTunnel",
-    cat: "AI · Agents",
-    desc: "Deploy an AI assistant in two minutes that browses the web, automates tasks, and reaches you on Telegram, WhatsApp, or phone calls.",
+    cat: "Applied AI · Agents",
+    desc:
+      "Deploy an AI assistant in two minutes that browses the web, automates real tasks, and reaches you on Telegram, WhatsApp or an actual phone call.",
     href: "https://clawtunnel.com",
-    grad: "linear-gradient(135deg,#1e293b,#334155)",
+    tags: ["Agents", "Voice", "Automation"],
     img: "/work/clawtunnel.png",
   },
   {
     name: "TunnelTweak",
-    cat: "Consumer · VPN",
-    desc: "An Android VPN for fast, private, secure connectivity — with a reseller panel businesses can white-label as their own.",
+    cat: "Consumer · Networking",
+    desc:
+      "An Android VPN built for fast, private connectivity on unreliable networks — plus a reseller panel businesses white-label as their own product.",
     href: "#",
-    grad: "linear-gradient(135deg,#4338ca,#6d28d9)",
-    preview: (
-      <div className="mock-body">
-        <div className="k">Secure tunnel</div>
-        <div className="h">Connected</div>
-        <div className="row"><span className="chip">🇳🇬 Lagos</span><span className="chip">42 ms</span><span className="chip">AES-256</span></div>
-      </div>
-    ),
+    tags: ["Android", "WireGuard", "White-label"],
+    mock: <MockTunnelTweak />,
   },
   {
     name: "GenHunt",
-    cat: "AI · Hiring",
-    desc: "AI-powered recruiting and talent matching — surface the right candidates and cut screening time from days to minutes.",
+    cat: "Applied AI · Hiring",
+    desc:
+      "AI-powered talent matching that reads the whole pipeline, ranks genuine fit over keywords, and cuts first-pass screening from days to minutes.",
     href: "#",
-    grad: "linear-gradient(135deg,#be123c,#c2410c)",
-    preview: (
-      <div className="mock-body">
-        <div className="k">Match score</div>
-        <div className="h">96% fit</div>
-        <div className="bars"><b style={{ height: "40%" }} /><b style={{ height: "70%" }} /><b style={{ height: "96%" }} /><b style={{ height: "58%" }} /><b style={{ height: "82%" }} /></div>
-      </div>
-    ),
+    tags: ["Embeddings", "Ranking", "ATS"],
+    mock: <MockGenHunt />,
   },
   {
     name: "FrenchPath AI",
-    cat: "AI · Education",
-    desc: "A language-learning platform that adapts to you — conversational French practice powered by AI tutoring.",
+    cat: "Applied AI · Education",
+    desc:
+      "Conversational French practice that adapts to the learner in real time — corrections in context, not a deck of flashcards.",
     href: "https://frenchpathai.com",
-    grad: "linear-gradient(135deg,#0369a1,#2563eb)",
-    preview: (
-      <div className="mock-body">
-        <div className="k">Leçon 12 · Le futur</div>
-        <div className="h">Bonjour 👋</div>
-        <div className="row"><span className="chip">Streak · 14</span><span className="chip">A2 → B1</span></div>
-      </div>
-    ),
+    tags: ["LLM tutoring", "Speech", "Curriculum"],
+    mock: <MockFrenchPath />,
   },
 ];
 
-const stats = [
-  { num: "5+", lbl: "Products shipped" },
-  { num: "50K+", lbl: "Users served" },
-  { num: "2020", lbl: "Founded in Lagos" },
-  { num: "3", lbl: "Domains: fintech · AI · infra" },
+const metrics = [
+  { n: "6", l: "Products shipped" },
+  { n: "50K+", l: "People served" },
+  { n: "2020", l: "Founded in Lagos" },
+  { n: "99.9%", l: "Platform uptime" },
 ];
 
-const principles = [
-  { n: "01", h: "Infrastructure-grade quality", p: "We build products that earn trust — the kind of reliability people quietly depend on. Polish on the surface, depth underneath." },
-  { n: "02", h: "Calm execution", p: "A lean senior team that ships. No noise, no theatre — just steady, deliberate progress from strategy to production." },
-  { n: "03", h: "AI with intention", p: "We use AI to move faster and build sharper, never as a gimmick. Applied where it compounds real leverage." },
+const capabilities = [
+  "Product strategy", "Interface design", "Design systems", "Payments infrastructure",
+  "AI agents & LLM systems", "Platform engineering", "Cloud & DevOps", "SDKs & developer tooling",
+  "Data pipelines", "Mobile apps",
+];
+
+const steps = [
+  {
+    n: "01",
+    icon: <IconCompass />,
+    h: "Frame the real problem",
+    p: "We start by narrowing scope, not widening it. A week of hard questions about who this is for and what has to be true — before a single line of code earns its cost.",
+  },
+  {
+    n: "02",
+    icon: <IconLayers />,
+    h: "Design and build as one motion",
+    p: "Interface, architecture, and infrastructure move together in weekly cycles. You see something running at the end of every one, on a real deployment, not a prototype.",
+  },
+  {
+    n: "03",
+    icon: <IconPulse />,
+    h: "Ship it, then own it",
+    p: "Launch is the midpoint. We instrument, monitor and harden what we build — the same discipline we apply to our own products carrying real money.",
+  },
 ];
 
 const team = [
-  { i: "JA", name: "Jamal Akinola Olawale", role: "Founder & Lead Engineer", bio: "Self-taught engineer building at the intersection of fintech, AI, and developer infrastructure since 2020." },
-  { i: "AO", name: "Amara Okeke", role: "Product Manager", bio: "6+ years shaping African fintech products — previously at Paystack and Flutterwave." },
+  {
+    i: "JA",
+    a: "#e2481f", b: "#7c2d12",
+    name: "Jamal Akinola Olawale",
+    role: "Founder · Lead Engineer",
+    bio: "Self-taught engineer building at the intersection of fintech, applied AI and developer infrastructure since 2020. Architected every system Rimola runs in production.",
+  },
+  {
+    i: "AO",
+    a: "#0369a1", b: "#1e1b4b",
+    name: "Amara Okeke",
+    role: "Product Manager",
+    bio: "Six years shaping African fintech products, previously at Paystack and Flutterwave. Translates messy market reality into scope a small team can actually ship.",
+  },
 ];
+
+const stack = [
+  { el: <LogoTypescript />, k: "ts" },
+  { el: <LogoVercel />, k: "vercel" },
+  { el: <LogoPostgres />, k: "pg" },
+  { el: <LogoStripe />, k: "stripe" },
+  { el: <LogoDocker />, k: "docker" },
+  { el: <LogoAnthropic />, k: "claude" },
+];
+
+/* ─────────────────────────  page  ───────────────────────── */
 
 export default function Home() {
   return (
     <>
-      {/* Nav */}
-      <nav className="nav">
-        <div className="wrap nav-inner">
-          <a className="brand" href="#top">
-            <span className="brand-mark">R</span> Rimola
-          </a>
-          <div className="nav-links">
-            <a className="hide-sm" href="#work">Work</a>
-            <a className="hide-sm" href="#approach">Approach</a>
-            <a className="hide-sm" href="#team">Team</a>
-            <a className="btn btn-ghost" href="#contact">Get in touch <Arrow /></a>
-          </div>
-        </div>
-      </nav>
+      <Nav />
 
-      {/* Hero */}
-      <header className="wrap hero" id="top">
-        <div className="reveal">
-          <span className="hero-badge"><span className="dot" /> Lagos, Nigeria · Product studio est. 2020</span>
-          <h1 className="serif">
-            Built in Africa.<br />Built for <em>the world.</em>
-          </h1>
-          <p className="hero-sub">
-            Rimola is a product studio grounded in execution, not noise. We design and ship
-            software at the intersection of fintech, AI, and developer tooling — with the
-            polish to earn trust and the depth to scale.
-          </p>
-          <div className="hero-cta">
-            <a className="btn btn-primary" href="#contact">Start a project <Arrow /></a>
-            <a className="btn btn-ghost" href="#work">See our work</a>
-          </div>
-          <div className="hero-meta">
-            <span>◆ Fintech</span><span>◆ Applied AI</span><span>◆ Developer infrastructure</span>
-          </div>
-        </div>
+      {/* ───── Hero ───── */}
+      <header className="hero" id="top">
+        <div className="hero__bg"><HeroMesh /></div>
+        <div className="hero__glow hero__glow--a" />
+        <div className="hero__glow hero__glow--b" />
+        <div className="hero__grain" />
 
-        {/* Stats */}
-        <div className="stats reveal" style={{ animationDelay: "0.08s" }}>
-          {stats.map((s) => (
-            <div className="stat" key={s.lbl}>
-              <div className="num serif">{s.num}</div>
-              <div className="lbl">{s.lbl}</div>
-            </div>
-          ))}
+        <div className="wrap hero__inner">
+          <Reveal className="hero__pill" as="div">
+            <span className="pill pill--invert pill--live">
+              <span className="dot" /> Lagos, Nigeria · Product studio est. 2020
+            </span>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <h1 className="display">
+              We build what<br />others only <em>pitch.</em>
+            </h1>
+          </Reveal>
+
+          <Reveal delay={160}>
+            <p className="hero__sub">
+              Rimola is a product studio grounded in execution. We design and ship software at
+              the intersection of fintech, applied AI and developer infrastructure — with the
+              polish to earn trust and the depth to survive scale.
+            </p>
+          </Reveal>
+
+          <Reveal delay={240} className="hero__cta" as="div">
+            <a className="btn btn--light" href="#contact">Start a project <Arrow /></a>
+            <a className="btn btn--onDark" href="#work">See our work</a>
+          </Reveal>
+
+          <Reveal delay={320} className="hero__meta" as="div">
+            {metrics.map((m) => (
+              <div key={m.l}><strong>{m.n}</strong>{m.l}</div>
+            ))}
+          </Reveal>
         </div>
       </header>
 
-      {/* Work */}
+      {/* ───── Capability marquee ───── */}
+      <div className="marquee" aria-hidden>
+        {[0, 1].map((dup) => (
+          <div className="marquee__track" key={dup}>
+            {capabilities.map((c) => (
+              <span className="marquee__item" key={c}><IconChip /> {c}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      {/* ───── Work ───── */}
       <section className="wrap section" id="work">
-        <div className="section-head">
-          <span className="eyebrow">Selected work</span>
-          <h2 className="serif">Products we&apos;ve designed, built, and shipped.</h2>
-          <p>A lean senior team with an Africa-to-world perspective — five-plus products serving tens of thousands of people.</p>
-        </div>
-        <div className="work-grid">
-          {products.map((p) => {
+        <Reveal className="head head--center" as="div">
+          <span className="pill"><span className="dot" /> Selected work</span>
+          <h2 className="h2">Six products. All of them live.</h2>
+          <p className="lede">
+            We are our own hardest client. Everything below was designed, built and shipped
+            in-house — and most of it is running in production right now.
+          </p>
+        </Reveal>
+
+        <div className="work" style={{ marginTop: "clamp(40px, 6vw, 72px)" }}>
+          {products.map((p, i) => {
             const external = p.href.startsWith("http");
             return (
-              <a className="work-card" key={p.name} href={p.href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
-                <div className="work-preview" style={{ background: p.grad, color: "#fff" }}>
-                  {p.img ? (
-                    <div className="mock">
-                      <div className="mock-bar"><i /><i /><i /><span className="mock-url">{p.href.replace(/^https?:\/\//, "")}</span></div>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="work-shot" src={p.img} alt={`${p.name} website preview`} loading="lazy" />
+              <Reveal
+                key={p.name}
+                delay={(i % 2) * 90}
+                as="article"
+                className={p.wide ? "work__card--wide" : ""}
+              >
+                <a
+                  className="card"
+                  href={p.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  style={{ height: "100%" }}
+                >
+                  <div className="card__visual">
+                    <div className="chrome">
+                      <div className="chrome__bar">
+                        <i /><i /><i />
+                        <span className="chrome__url">
+                          {external ? p.href.replace(/^https?:\/\//, "") : `${p.name.toLowerCase()} · in development`}
+                        </span>
+                      </div>
+                      {p.img ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          className="chrome__shot"
+                          src={p.img}
+                          alt={`${p.name} product interface`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="chrome__mock">{p.mock}</div>
+                      )}
                     </div>
-                  ) : (
-                    <div className="mock">
-                      <div className="mock-bar"><i /><i /><i /></div>
-                      {p.preview}
+                  </div>
+
+                  <div className="card__body">
+                    <span className="card__cat">{p.cat}</span>
+                    <h3 className="card__title">{p.name}</h3>
+                    <p className="card__desc">{p.desc}</p>
+                    <div className="card__tags">
+                      {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
                     </div>
-                  )}
-                </div>
-                <div className="work-body">
-                  <div className="work-cat">{p.cat}</div>
-                  <div className="work-title">{p.name}</div>
-                  <p className="work-desc">{p.desc}</p>
-                  <span className="work-link">{external ? "Visit product" : "Learn more"} <Arrow /></span>
-                </div>
-              </a>
+                    <div className="card__foot">
+                      <span className="tlink">
+                        {external ? "Visit the product" : "In development"} <Arrow />
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="wrap section" id="approach" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <span className="eyebrow">How we work</span>
-          <h2 className="serif">Calm, senior execution — from strategy to production.</h2>
-          <p>We collaborate on product strategy, experience design, and engineering delivery across product, data, and infrastructure.</p>
-        </div>
-        <div className="approach-grid">
-          {principles.map((pr) => (
-            <div className="principle" key={pr.n}>
-              <div className="n">{pr.n}</div>
-              <h3>{pr.h}</h3>
-              <p>{pr.p}</p>
-            </div>
-          ))}
+      {/* ───── Approach ───── */}
+      <section className="section" id="approach" style={{ background: "var(--bg-sunk)", borderBlock: "1px solid var(--line)" }}>
+        <div className="wrap">
+          <Reveal className="head" as="div">
+            <span className="pill"><Spark /> How we work</span>
+            <h2 className="h2">Calm, senior execution — strategy through production.</h2>
+            <p className="lede">
+              No discovery theatre, no bench of juniors, no quarterly disappearing act.
+              A small team that treats your product the way it treats its own.
+            </p>
+          </Reveal>
+
+          <div className="steps" style={{ marginTop: "clamp(40px, 6vw, 68px)" }}>
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 100} as="div" className="step">
+                <span className="step__n">{s.n}</span>
+                <div className="step__icon">{s.icon}</div>
+                <h3 className="h3">{s.h}</h3>
+                <p>{s.p}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="wrap section" id="team" style={{ paddingTop: 0 }}>
-        <div className="section-head">
-          <span className="eyebrow">The team</span>
-          <h2 className="serif">Small team. Serious craft.</h2>
+      {/* ───── Stack (dark band) ───── */}
+      <section className="dark section--tight">
+        <div className="dark__glow" />
+        <div className="wrap">
+          <Reveal className="head head--center" as="div">
+            <span className="pill"><Spark /> The stack we trust</span>
+            <h2 className="h2" style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}>
+              Boring tools, chosen on purpose.
+            </h2>
+          </Reveal>
+          <Reveal delay={120} as="div" style={{ marginTop: 40 }}>
+            <div className="logos">
+              {stack.map((s) => (
+                <div className="logos__cell" key={s.k}>{s.el}</div>
+              ))}
+            </div>
+          </Reveal>
         </div>
-        <div className="team-grid">
-          {team.map((m) => (
-            <div className="member" key={m.name}>
-              <div className="av serif">{m.i}</div>
+      </section>
+
+      {/* ───── Team ───── */}
+      <section className="wrap section" id="team">
+        <Reveal className="head" as="div">
+          <span className="pill"><span className="dot" /> The team</span>
+          <h2 className="h2">Small team. Serious craft.</h2>
+          <p className="lede">
+            The people you meet in the first call are the people who build it. That is the whole model.
+          </p>
+        </Reveal>
+
+        <div className="team" style={{ marginTop: "clamp(36px, 5vw, 60px)" }}>
+          {team.map((m, i) => (
+            <Reveal key={m.name} delay={i * 100} as="div" className="member">
+              <Avatar initials={m.i} hueA={m.a} hueB={m.b} />
               <div>
-                <div className="name">{m.name}</div>
-                <div className="role">{m.role}</div>
-                <p className="bio">{m.bio}</p>
+                <div className="member__name">{m.name}</div>
+                <div className="member__role">{m.role}</div>
+                <p className="member__bio">{m.bio}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="wrap section" id="contact" style={{ paddingTop: 0 }}>
-        <div className="cta">
-          <h2 className="serif">Let&apos;s build something that lasts.</h2>
-          <p>Have a product in fintech, AI, or infrastructure? We partner with a small number of teams at a time.</p>
-          <div className="hero-cta">
-            <a className="btn btn-primary" href="mailto:hello@rimola.org">hello@rimola.org <Arrow /></a>
-            <a className="btn btn-ghost" href="https://deployzy.com" target="_blank" rel="noopener">See Deployzy live</a>
-          </div>
+      {/* ───── FAQ ───── */}
+      <section className="wrap section" id="faq" style={{ paddingTop: 0 }}>
+        <div className="faq">
+          <Reveal className="head" as="div">
+            <span className="pill"><Spark /> FAQs</span>
+            <h2 className="h2">Questions we get asked all the time</h2>
+            <p className="lede">
+              Still unsure whether we are the right fit? Write to us anyway — we will tell you
+              honestly if you are better served elsewhere.
+            </p>
+          </Reveal>
+          <Reveal delay={120} as="div">
+            <Faq />
+          </Reveal>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <div className="brand"><span className="brand-mark">R</span> Rimola Studio</div>
-          <div className="footer-links">
-            <a href="#work">Work</a>
-            <a href="#approach">Approach</a>
-            <a href="#team">Team</a>
-            <a href="mailto:hello@rimola.org">Contact</a>
+      {/* ───── CTA ───── */}
+      <section className="wrap section" id="contact" style={{ paddingTop: 0 }}>
+        <Reveal as="div" className="cta">
+          <div className="cta__grid" />
+          <span className="pill pill--invert"><span className="dot" /> Taking on two projects this quarter</span>
+          <h2 className="h2" style={{ marginTop: 26 }}>Let&apos;s build something that lasts.</h2>
+          <p className="lede">
+            If you are building in fintech, applied AI or infrastructure, tell us what you are
+            after. One paragraph is enough to start the conversation.
+          </p>
+          <div className="cta__actions">
+            <a className="btn btn--light" href="mailto:hello@rimola.org">hello@rimola.org <Arrow /></a>
+            <a className="btn btn--onDark" href="https://deployzy.com" target="_blank" rel="noopener noreferrer">
+              See Deployzy live
+            </a>
           </div>
-          <div className="muted">© {YEAR} Rimola Studio · Lagos, Nigeria</div>
+        </Reveal>
+      </section>
+
+      {/* ───── Footer ───── */}
+      <footer className="footer">
+        <div className="wrap">
+          <div className="footer__top">
+            <div className="footer__brand">
+              <Logo />
+              <p>
+                A product studio in Lagos, Nigeria — designing and shipping software at the
+                intersection of fintech, applied AI and developer infrastructure.
+              </p>
+              <a className="footer__mail" href="mailto:hello@rimola.org">
+                hello@rimola.org <Arrow />
+              </a>
+            </div>
+
+            <div className="footer__col">
+              <h4>Products</h4>
+              <ul>
+                <li><a href="https://deployzy.com" target="_blank" rel="noopener noreferrer">Deployzy</a></li>
+                <li><a href="https://inventpay.io" target="_blank" rel="noopener noreferrer">InventPay</a></li>
+                <li><a href="https://clawtunnel.com" target="_blank" rel="noopener noreferrer">ClaWTunnel</a></li>
+                <li><a href="https://frenchpathai.com" target="_blank" rel="noopener noreferrer">FrenchPath AI</a></li>
+              </ul>
+            </div>
+
+            <div className="footer__col">
+              <h4>Studio</h4>
+              <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="footer__bottom">
+            <span>© {YEAR} RIMOLA STUDIO — LAGOS, NIGERIA</span>
+            <span>BUILT IN AFRICA. BUILT FOR THE WORLD.</span>
+          </div>
         </div>
       </footer>
     </>
